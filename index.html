@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FraudShield</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">🛡 FraudShield</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#check">Check Fraud</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- ================= HERO WITH VIDEO ================= -->
+<section id="home" class="hero">
+
+    <!-- Background Video -->
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+        <source src="./6282371-hd_1080_1920_30fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+        <h1>AI Powered Fraud Detection</h1>
+        <p>Secure. Intelligent. Real-Time Protection.</p>
+        <a href="#check" class="btn">Get Started</a>
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section">
+    <h2>About FraudShield</h2>
+    <p>
+        FraudShield is a cloud-based machine learning system that detects 
+        fraudulent transactions using behavioral analysis and AI prediction.
+    </p>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="section dark">
+    <h2>How It Works</h2>
+
+    <div class="steps">
+        <div class="step">
+            <h3>🔐 Secure Login</h3>
+            <p>JWT authentication ensures safe access.</p>
+        </div>
+
+        <div class="step">
+            <h3>📊 Enter Details</h3>
+            <p>Transaction data is analyzed in real-time.</p>
+        </div>
+
+        <div class="step">
+            <h3>🤖 AI Decision</h3>
+            <p>Machine learning predicts fraud instantly.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= AUTH ================= -->
+<section class="section">
+    <h2>Account Access</h2>
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+            <h3>Create Account</h3>
+
+            <input type="text" id="signupName" placeholder="Full Name">
+            <input type="email" id="signupEmail" placeholder="Email">
+            <input type="password" id="signupPassword" placeholder="Password">
+
+            <select id="signupRole">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button onclick="signup()">Signup</button>
+        </div>
+
+        <div class="auth-box">
+            <h3>Login</h3>
+
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Password">
+
+            <button onclick="login()">Login</button>
+            <button onclick="logout()" class="logout">Logout</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FRAUD CHECK ================= -->
+<section id="check" class="section dark">
+    <h2>Check Transaction</h2>
+
+    <div class="card">
+
+        <input type="number" id="amount" placeholder="Transaction Amount">
+
+        <select id="type">
+            <option value="">Transaction Type</option>
+            <option value="0">General</option>
+            <option value="1">Online Shopping</option>
+            <option value="2">Wire Transfer</option>
+            <option value="3">ATM Withdrawal</option>
+            <option value="4">Crypto Transfer</option>
+        </select>
+
+        <select id="location">
+            <option value="">Location Risk</option>
+            <option value="0">Home City</option>
+            <option value="1">Different State</option>
+            <option value="2">Different Country</option>
+        </select>
+
+        <select id="hour">
+            <option value="">Transaction Hour (0-23)</option>
+            <option value="0">Midnight (High Risk)</option>
+            <option value="1">1 AM (High Risk)</option>
+            <option value="2">2 AM (High Risk)</option>
+            <option value="3">3 AM (High Risk)</option>
+            <option value="4">4 AM (High Risk)</option>
+            <option value="5">5 AM (High Risk)</option>
+            <option value="6">6 AM</option>
+            <option value="9">9 AM</option>
+            <option value="12">12 PM (Noon)</option>
+            <option value="15">3 PM</option>
+            <option value="18">6 PM</option>
+        </select>
+
+        <input type="number" id="account_age_days" placeholder="Account Age (days)" min="1">
+
+        <button onclick="checkFraud()">Analyze</button>
+
+        <h3 id="output"></h3>
+    </div>
+</section>
+
+<footer>
+    © 2026 FraudShield | Built by Shashi 🚀
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
